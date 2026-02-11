@@ -26,6 +26,9 @@
     <link rel="stylesheet" href="css/icons.css">
     <!-- /Icons Css -->
 
+    <!-- MeanMenu CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery.meanmenu/2.0.8/meanmenu.min.css">
+
     <!-- Style Css -->
     <link rel="stylesheet" href="css/style.css">
     <!-- /Style Css -->
@@ -37,7 +40,6 @@
     <!-- Nice Select CSS -->
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css">
-
     <!-- /All CSS -->
 
 </head>
@@ -54,10 +56,58 @@
     </div>
     <!--Preloader-->
 
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 1. Select Elements
+            const hamburger = document.querySelector('.hamburger-menu');
+            const mobileWrapper = document.querySelector('.mobile-nav-wrapper');
+            const desktopNav = document.querySelector('.acavo-nav .navbar-nav');
+
+            // 2. Clone Desktop Menu to Mobile Wrapper
+            if (desktopNav && mobileWrapper) {
+                const clonedNav = desktopNav.cloneNode(true);
+                mobileWrapper.appendChild(clonedNav);
+
+                // 3. Toggle Mobile Menu Display
+                hamburger.addEventListener('click', function () {
+                    this.classList.toggle('active'); // Animate Hamburger
+                    mobileWrapper.classList.toggle('open'); // Show/Hide Menu
+                });
+
+                // 4. Handle Submenu Toggles (Dropdowns)
+                const mobileDropdowns = mobileWrapper.querySelectorAll('.nav-item .dropdown-menu');
+
+                mobileDropdowns.forEach(menu => {
+                    // Find the parent link (the toggle)
+                    const parentLink = menu.parentElement.querySelector('a');
+
+                    if (parentLink) {
+                        // Remove default hover behavior links might have
+                        parentLink.addEventListener('click', function (e) {
+                            // Check if clicked element is essentially a toggle
+                            if (menu.children.length > 0) {
+                                e.preventDefault(); // Stop redirection
+                                menu.classList.toggle('show-dropdown'); // Toggle visibility
+
+                                // Rotate icon if it exists (Optional visual feedback)
+                                const icon = this.querySelector('i');
+                                if (icon) {
+                                    icon.style.transform = menu.classList.contains('show-dropdown')
+                                        ? 'rotate(180deg)'
+                                        : 'rotate(0deg)';
+                                }
+                            }
+                        });
+                    }
+                });
+            }
+        });
+    </script>
+
     <!-- Header -->
     <div class="navbar-area">
         <div class="acavo-responsive-nav">
-            <!-- Container -->
             <div class="container">
                 <div class="acavo-responsive-menu">
                     <div class="logo">
@@ -65,9 +115,16 @@
                             <img src="images/stackly.webp" alt="Stackly Logo" class="logo-img">
                         </a>
                     </div>
+
+                    <div class="hamburger-menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
                 </div>
+
+                <div class="mobile-nav-wrapper"></div>
             </div>
-            <!-- /Container -->
         </div>
         <div class="acavo-nav">
             <!-- Container -->
@@ -167,31 +224,7 @@
         <div class="others-option-for-responsive">
             <!-- Container -->
             <div class="container">
-                <div class="dot-menu">
-                    <div class="inner">
-                        <div class="circle circle-one"></div>
-                        <div class="circle circle-two"></div>
-                        <div class="circle circle-three"></div>
-                    </div>
-                </div>
-                <!-- Container -->
-                <div class="container">
-                    <div class="option-inner">
-                        <div class="others-option">
-                            <div class="option-item">
-                                <form class="search-box">
-                                    <input type="text" class="input-search" placeholder="Search for anything">
-                                    <button type="submit"><i class="flaticon-loupe"></i></button>
-                                </form>
-                            </div>
-
-                            <div class="option-item">
-                                <a class='btn theme-btn-1' href='404.html'><i class="las la-angle-right"></i>Get
-                                    Started</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <!-- Dot Menu Removed -->
                 <!-- /Container -->
             </div>
             <!-- /Container -->
@@ -485,213 +518,7 @@
     </div>
     <!-- /Services -->
 
- 
-        <!-- /Container -->
-        <!-- Container -->
-        <div class="container-fluid">
-            <!-- row -->
-            <div class="row">
-                <!-- col -->
-                <div class="col-lg-12">
-                    <div class="testimonial-item-wrap-1 testimonial-carousel-1 owl-carousel owl-theme">
-                        <div class="testimonial-item">
-                            <div class="testimonial-author">
-                                <img src="images/testimonial/03.jpg" alt="small-avatar">
-                                <h3 class="author__title">Jack Hardson</h3>
-                                <span class="author__meta">United States</span>
-                                <span class="author__rating">
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                </span>
-                            </div>
-                            <div class="testimonial-desc">
-                                <p class="testimonial__desc">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="testimonial-item">
-                            <div class="testimonial-author">
-                                <img src="images/testimonial/02.jpg" alt="small-avatar">
-                                <h3 class="author__title">Mike Wood</h3>
-                                <span class="author__meta">United Kingdom</span>
-                                <span class="author__rating">
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                </span>
-                            </div>
-                            <div class="testimonial-desc">
-                                <p class="testimonial__desc">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="testimonial-item">
-                            <div class="testimonial-author">
-                                <img src="images/testimonial/05.jpg" alt="small-avatar">
-                                <h3 class="author__title">Mike Hardson</h3>
-                                <span class="author__meta">Italy</span>
-                                <span class="author__rating">
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star-half-o"></i>
-                                </span>
-                            </div>
-                            <div class="testimonial-desc">
-                                <p class="testimonial__desc">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="testimonial-item">
-                            <div class="testimonial-author">
-                                <img src="images/testimonial/04.jpg" alt="small-avatar">
-                                <h3 class="author__title">Bernice Pease</h3>
-                                <span class="author__meta">Germany</span>
-                                <span class="author__rating">
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                </span>
-                            </div>
-                            <div class="testimonial-desc">
-                                <p class="testimonial__desc">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="testimonial-item">
-                            <div class="testimonial-author">
-                                <img src="images/testimonial/06.jpg" alt="small-avatar">
-                                <h3 class="author__title">Daniel Ward</h3>
-                                <span class="author__meta">India</span>
-                                <span class="author__rating">
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                </span>
-                            </div>
-                            <div class="testimonial-desc">
-                                <p class="testimonial__desc">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="testimonial-item">
-                            <div class="testimonial-author">
-                                <img src="images/testimonial/01.jpg" alt="small-avatar">
-                                <h3 class="author__title">Kamran Ahmed</h3>
-                                <span class="author__meta">Bangladesh</span>
-                                <span class="author__rating">
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                </span>
-                            </div>
-                            <div class="testimonial-desc">
-                                <p class="testimonial__desc">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="testimonial-item">
-                            <div class="testimonial-author">
-                                <img src="images/testimonial/02.jpg" alt="small-avatar">
-                                <h3 class="author__title">Jessica Brown</h3>
-                                <span class="author__meta">Netherlands</span>
-                                <span class="author__rating">
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                </span>
-                            </div>
-                            <div class="testimonial-desc">
-                                <p class="testimonial__desc">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="testimonial-item">
-                            <div class="testimonial-author">
-                                <img src="images/testimonial/03.jpg" alt="small-avatar">
-                                <h3 class="author__title">Mike Hardson</h3>
-                                <span class="author__meta">Pakistan</span>
-                                <span class="author__rating">
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                </span>
-                            </div>
-                            <div class="testimonial-desc">
-                                <p class="testimonial__desc">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="testimonial-item">
-                            <div class="testimonial-author">
-                                <img src="images/testimonial/05.jpg" alt="small-avatar">
-                                <h3 class="author__title">Bernice Pease</h3>
-                                <span class="author__meta">Australia</span>
-                                <span class="author__rating">
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                </span>
-                            </div>
-                            <div class="testimonial-desc">
-                                <p class="testimonial__desc">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="testimonial-item">
-                            <div class="testimonial-author">
-                                <img src="images/testimonial/04.jpg" alt="small-avatar">
-                                <h3 class="author__title">Daniel Ward</h3>
-                                <span class="author__meta">Costa rica</span>
-                                <span class="author__rating">
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                    <i class="la la-star"></i>
-                                </span>
-                            </div>
-                            <div class="testimonial-desc">
-                                <p class="testimonial__desc">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- /col -->
-            </div>
-            <!-- /row -->
-        </div>
-        <!-- /Container -->
-    </div>
+
     <!-- /Testimonial -->
 
     <!-- Choose Us -->
@@ -1137,7 +964,7 @@
     <!-- WOW.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
     <!-- MeanMenu -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery.MeanMenu/2.0.8/jquery.meanmenu.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.meanmenu/2.0.8/jquery.meanmenu.min.js"></script>
 
     <!-- Vendor Js (Placeholder) -->
     <script src="js/vendors.js"></script>

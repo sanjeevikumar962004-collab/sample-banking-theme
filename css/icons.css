@@ -18,6 +18,30 @@
 
 =======================================*/
 
+@font-face {
+    font-family: 'Line Awesome Free';
+    font-style: normal;
+    font-weight: 900;
+    font-display: auto;
+    src: url("../fonts/la-solid-900.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: 'Line Awesome Brands';
+    font-style: normal;
+    font-weight: 400;
+    font-display: auto;
+    src: url("../fonts/la-brands-400.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: 'Line Awesome Free';
+    font-style: normal;
+    font-weight: 400;
+    font-display: auto;
+    src: url("../fonts/la-regular-400.woff2") format("woff2");
+}
+
 .la,
 .las,
 .lar,
@@ -31,6 +55,18 @@
     font-variant: normal;
     text-rendering: auto;
     line-height: 1;
+    font-family: "Line Awesome Free";
+    font-weight: 900;
+}
+
+.lab {
+    font-family: "Line Awesome Brands";
+    font-weight: 400;
+}
+
+.lar {
+    font-family: "Line Awesome Free";
+    font-weight: 400;
 }
 
 .la-lg {
@@ -155,6 +191,7 @@
         -webkit-transform: rotate(0deg);
         transform: rotate(0deg);
     }
+
     100% {
         -webkit-transform: rotate(360deg);
         transform: rotate(360deg);
@@ -166,6 +203,7 @@
         -webkit-transform: rotate(0deg);
         transform: rotate(0deg);
     }
+
     100% {
         -webkit-transform: rotate(360deg);
         transform: rotate(360deg);
@@ -8685,9 +8723,11 @@ readers do not read off random characters that represent icons */
     font-family: "remixicon";
     src: url('../fonts/remixicon.eot?t=1590207869815');
     /* IE9*/
-    src: url('../fonts/remixicon.eot?t=1590207869815#iefix') format('embedded-opentype'), /* IE6-IE8 */
-    url("../fonts/remixicon.woff2?t=1590207869815") format("woff2"), url("../fonts/remixicon.woff?t=1590207869815") format("woff"), url('../fonts/remixicon.ttf?t=1590207869815') format('truetype'), /* chrome, firefox, opera, Safari, Android, iOS 4.2+*/
-    url('../fonts/remixicon.svg?t=1590207869815#remixicon') format('svg');
+    src: url('../fonts/remixicon.eot?t=1590207869815#iefix') format('embedded-opentype'),
+        /* IE6-IE8 */
+        url("../fonts/remixicon.woff2?t=1590207869815") format("woff2"), url("../fonts/remixicon.woff?t=1590207869815") format("woff"), url('../fonts/remixicon.ttf?t=1590207869815') format('truetype'),
+        /* chrome, firefox, opera, Safari, Android, iOS 4.2+*/
+        url('../fonts/remixicon.svg?t=1590207869815#remixicon') format('svg');
     /* iOS 4.1- */
     font-display: swap;
 }

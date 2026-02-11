@@ -34,7 +34,11 @@
         [3. MeanMenu]
         -------------------------------------------------------------------*/
         $('.mean-menu').meanmenu({
-            meanScreenWidth: "991"
+            meanScreenWidth: "991",
+            meanMenuContainer: '.acavo-responsive-menu',
+            meanMenuClose: "<i class='las la-times'></i>",
+            meanMenuOpen: "<i class='las la-bars'></i>",
+            meanRevealPosition: "right"
         });
 
         /*------------------------------------------------------------------
